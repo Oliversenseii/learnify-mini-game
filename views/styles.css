@@ -1,0 +1,665 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    color: #333;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Game Styles (Student Game) */
+.game-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.game-header {
+    background: #fff;
+    padding: 15px 30px;
+    text-align: center;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.game-header h1 {
+    font-size: 28px;
+    color: #2c3e50;
+    margin: 0;
+    font-weight: 600;
+}
+
+.game-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.game-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 1400px;
+}
+
+.leaderboard-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    max-width: 300px;
+    width: 100%;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.leaderboard-container h2 {
+    font-size: 20px;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.grid-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-height: 70vh;
+    overflow-y: auto;
+    width: 100%;
+    max-width: 800px;
+}
+
+.grid-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.grid-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+h2 {
+    font-size: 18px;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+#timer {
+    font-size: 18px;
+    color: #e74c3c;
+    font-weight: 500;
+}
+
+#grid {
+    display: grid;
+    grid-template-columns: repeat(20, 30px); /* 20 columns */
+    gap: 3px;
+    margin: 0 auto;
+    width: fit-content;
+}
+
+.cell {
+    background: #ecf0f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 1px solid #dfe6e9;
+    border-radius: 5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.cell:hover {
+    background: #dfe6e9;
+    transform: scale(1.05);
+}
+
+.cell.selected {
+    background: #f1c40f;
+    transform: scale(1.05);
+}
+
+.cell.found.color-0 {
+    background: #2ecc71;
+    color: white;
+    transform: scale(1.05);
+}
+
+.cell.found.color-1 {
+    background: #e74c3c;
+    color: white;
+    transform: scale(1.05);
+}
+
+.cell.found.color-2 {
+    background: #3498db;
+    color: white;
+    transform: scale(1.05);
+}
+
+.cell.found.color-3 {
+    background: #ff6f61;
+    color: white;
+    transform: scale(1.05);
+}
+
+.cell.found.color-4 {
+    background: #9b59b6;
+    color: white;
+    transform: scale(1.05);
+}
+
+#word-list {
+    list-style: none;
+    padding: 0;
+}
+
+#word-list li {
+    font-size: 16px;
+    padding: 8px 0;
+    text-transform: uppercase;
+    color: #2c3e50;
+    transition: all 0.3s ease;
+}
+
+#word-list li.found {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+#word-list li[data-color-index="0"].found {
+    color: #2ecc71;
+}
+
+#word-list li[data-color-index="1"].found {
+    color: #e74c3c;
+}
+
+#word-list li[data-color-index="2"].found {
+    color: #3498db;
+}
+
+#word-list li[data-color-index="3"].found {
+    color: #ff6f61;
+}
+
+#word-list li[data-color-index="4"].found {
+    color: #9b59b6;
+}
+
+.game-footer {
+    background: #fff;
+    padding: 10px 30px;
+    text-align: center;
+    border-top: 1px solid #e0e0e0;
+}
+
+.game-footer p {
+    font-size: 14px;
+    color: #7f8c8d;
+    margin: 0;
+}
+
+/* Fullscreen Mode Styles */
+.game-wrapper.fullscreen {
+    background: #fff;
+}
+
+.game-wrapper.fullscreen .game-header,
+.game-wrapper.fullscreen .game-footer,
+.game-wrapper.fullscreen .leaderboard-container {
+    display: none;
+}
+
+.game-wrapper.fullscreen .game-container {
+    padding: 20px;
+    height: 100vh;
+    align-items: center;
+}
+
+.game-wrapper.fullscreen .game-content {
+    flex-direction: row;
+    gap: 30px;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-wrapper.fullscreen .grid-container {
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    max-height: 80vh;
+    overflow: hidden;
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-wrapper.fullscreen .grid-header {
+    width: 100%;
+    padding: 0;
+}
+
+.game-wrapper.fullscreen .grid-header h2 {
+    display: block;
+}
+
+.game-wrapper.fullscreen #grid {
+    grid-template-columns: repeat(20, 1fr); /* Will be dynamically sized via JS */
+}
+
+.game-wrapper.fullscreen .word-list-container {
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 250px;
+    width: 100%;
+    max-height: 80vh;
+    overflow: hidden;
+}
+
+/* Professor Dashboard Styles */
+.dashboard-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-header {
+    background: #fff;
+    padding: 15px 30px;
+    text-align: center;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.dashboard-header h1 {
+    font-size: 28px;
+    color: #2c3e50;
+    margin: 0;
+    font-weight: 600;
+}
+
+.dashboard-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.dashboard-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 1000px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+/* Certificate Styles */
+.certificate-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.certificate-header {
+    background: #fff;
+    padding: 15px 30px;
+    text-align: center;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.certificate-header h1 {
+    font-size: 28px;
+    color: #2c3e50;
+    margin: 0;
+    font-weight: 600;
+}
+
+.certificate-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.certificate-content {
+    flex-direction: column;
+    text-align: center;
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+}
+
+.certificate-content h2 {
+    font-size: 24px;
+    color: #2ecc71;
+    margin-bottom: 20px;
+}
+
+.certificate-content h3 {
+    font-size: 28px;
+    color: #2c3e50;
+    margin: 20px 0;
+    font-weight: 600;
+}
+
+.certificate-content p {
+    font-size: 18px;
+    color: #7f8c8d;
+    margin: 10px 0;
+}
+
+.certificate-footer {
+    background: #fff;
+    padding: 10px 30px;
+    text-align: center;
+    border-top: 1px solid #e0e0e0;
+}
+
+.certificate-footer p {
+    font-size: 14px;
+    color: #7f8c8d;
+    margin: 0;
+}
+
+/* General Form and Button Styles */
+.form-group {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.form-group label {
+    font-size: 16px;
+    color: #2c3e50;
+    margin-right: 10px;
+}
+
+.form-group select {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    width: 250px;
+    transition: all 0.3s ease;
+}
+
+.form-group select:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+.form-group input {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #e0e0e0;
+    margin-top: 10px;
+    border-radius: 5px;
+    width: 300px;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+.btn {
+    padding: 10px 20px;
+    background: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    margin: 10px 0;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-fullscreen {
+    background: #2ecc71;
+}
+
+.btn-fullscreen:hover {
+    background: #27ae60;
+}
+
+.error {
+    color: #e74c3c;
+    text-align: center;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 20px 0;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+th {
+    background: #3498db;
+    color: #fff;
+    font-weight: 600;
+}
+
+td {
+    background: #f9f9f9;
+    color: #2c3e50;
+}
+
+.student-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e0e0e0;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .game-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .leaderboard-container, .word-list-container {
+        max-width: 100%;
+        max-height: 200px;
+    }
+
+    .grid-container {
+        max-height: 50vh;
+    }
+
+    .dashboard-content {
+        padding: 20px;
+    }
+
+    .game-wrapper.fullscreen .game-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .game-wrapper.fullscreen .word-list-container {
+        max-width: 100%;
+        max-height: 200px;
+    }
+
+    .game-wrapper.fullscreen .grid-container {
+        max-height: 50vh;
+        max-width: 100%;
+    }
+
+    .certificate-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .game-header h1, .dashboard-header h1, .certificate-header h1 {
+        font-size: 24px;
+    }
+
+    .grid-container, .leaderboard-container, .word-list-container, .dashboard-content, .certificate-content {
+        padding: 15px;
+    }
+
+    #grid {
+        grid-template-columns: repeat(20, 25px); /* Adjust for smaller screens */
+    }
+
+    .cell {
+        width: 25px;
+        height: 25px;
+        font-size: 12px;
+    }
+
+    .form-group input, .form-group select {
+        width: 150px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+    .student-image {
+        width: 40px;
+        height: 40px;
+    }
+
+    .game-wrapper.fullscreen #word-list li {
+        font-size: 12px;
+        padding: 4px 0;
+    }
+
+    .certificate-content h2 {
+        font-size: 20px;
+    }
+
+    .certificate-content h3 {
+        font-size: 24px;
+    }
+
+    .certificate-content p {
+        font-size: 16px;
+    }
+}
+
+/* Add this at the end of the existing styles.css */
+.mechanics-container {
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    text-align: left;
+    max-width: 800px;
+    width: 100%;
+}
+.mechanics-container h3 {
+    font-size: 20px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+.mechanics-container p {
+    font-size: 16px;
+    color: #7f8c8d;
+    margin: 5px 0;
+}
+.mechanics-container ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    color: #2c3e50;
+}
+.mechanics-container li {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+/* Responsive adjustments for mechanics-container */
+@media (max-width: 768px) {
+    .mechanics-container {
+        padding: 10px;
+    }
+    .mechanics-container h3 {
+        font-size: 18px;
+    }
+    .mechanics-container p,
+    .mechanics-container li {
+        font-size: 14px;
+    }
+}
